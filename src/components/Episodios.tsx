@@ -1,3 +1,7 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 const episodes = [
   {
     number: "EP. 01",
@@ -33,7 +37,13 @@ export default function Episodios() {
     <section id="episodios" className="bg-[#F5F0EB] py-24 px-6">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-16 gap-4">
+        <motion.div
+          className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-16 gap-4"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-[#B07D4F] mb-4 font-medium">
               Episodios
@@ -52,14 +62,22 @@ export default function Episodios() {
           >
             Ver todos →
           </a>
-        </div>
+        </motion.div>
 
-        {/* Episodes list */}
+        {/* Episodes list — cada fila entra desde la izquierda con stagger */}
         <div className="divide-y divide-[#EDE6DC]">
-          {episodes.map((ep) => (
-            <div
+          {episodes.map((ep, i) => (
+            <motion.div
               key={ep.number}
               className="group py-8 flex flex-col md:flex-row md:items-start gap-6 cursor-pointer hover:bg-[#EDE6DC] -mx-4 px-4 transition-colors"
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{
+                duration: 0.65,
+                delay: i * 0.12,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               {/* Episode number */}
               <span className="text-[#8A8A85] text-sm font-mono min-w-[60px]">
@@ -94,19 +112,25 @@ export default function Episodios() {
                   Ver episodio
                 </a>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {/* Coming soon */}
-        <div className="mt-12 bg-[#EDE6DC] p-8 text-center">
+        <motion.div
+          className="mt-12 bg-[#EDE6DC] p-8 text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        >
           <p className="text-[#8A8A85] text-sm uppercase tracking-wider mb-2">
             Próximamente
           </p>
           <p className="font-display text-lg text-[#1C1C1A]">
             Nuevos episodios cada dos semanas
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
